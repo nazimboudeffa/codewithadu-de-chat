@@ -19,13 +19,16 @@ Interface web pour interroger un RAG (Retrieval-Augmented Generation) alimenté 
 ## Prérequis
 
 - Python 3.11+
+- Git LFS, pour récupérer l'index lors du clonage et du déploiement
 - Un export JSON de tes posts Facebook (fichier `your_posts__check_ins__photos_and_videos_1.json`)
 
 ## Installation locale
 
 ```bash
+git lfs install
 git clone https://github.com/ton-user/codewithadu-de-chat.git
 cd codewithadu-de-chat
+git lfs pull
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -88,6 +91,7 @@ python rag_posts.py memory
 5. Déploie
 
 L'index `rag_index.pkl` est inclus dans l'image Docker. Pour le mettre à jour sans reconstruire l'image, passe-le en volume Dokploy.
+Le clonage utilisé pour le déploiement doit récupérer les fichiers Git LFS avant la construction de l'image.
 
 ### Docker (manuel)
 
